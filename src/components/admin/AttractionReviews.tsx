@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { AttractionLookup } from "./AttractionLookup";
 import { parsePrices } from "@/lib/xingcheng/review-pricing";
 import type { QuotePriceItem } from "@/lib/xingcheng/quote-pricing";
 import { getProjectQuotePrices } from "@/lib/xingcheng/quote-pricing";
@@ -31,14 +32,14 @@ export function AttractionReviews() {
     <p role="status">{message}</p>
     {reviews.filter(row => row.keywords.includes("review-status:" + status)).map(row => {
       if (row.keywords.includes("review-kind:image")) {
-        const targetId = targets[row.id] || row.keywords.find(k=>k.startsWith("image-target:"))?.slice(13) || "";
+        const targetId = targets[row.id] ?? row.keywords.find(k=>k.startsWith("image-target:"))?.slice(13) ?? "";
         const oldImage = status === "pending" ? existing.find(x=>x.id===targetId)?.image_url || row.oldImage : row.oldImage;
         return <article key={row.id} className="panel my-4 p-5 border rounded-xl bg-white"><h2 className="font-semibold">图片审核 · {row.name}</h2>
           <div className="flex flex-wrap gap-5 my-4">
             <div><p>原配图</p>{oldImage ? <Image unoptimized width={260} height={170} src={oldImage} alt="原配图" style={{objectFit:"contain"}} /> : <p>暂无原配图</p>}</div>
             <div><p>用户上传</p>{row.reviewImage ? <Image unoptimized width={260} height={170} src={row.reviewImage} alt="用户上传待审图" style={{objectFit:"contain"}} /> : <p>图片链接暂不可用，请刷新</p>}</div>
           </div>
-          {status === "pending" && <><label>关联景区<select className="block border p-2 my-3 w-full" disabled={busy} value={targetId} onChange={e=>setTargets(current=>({...current,[row.id]:e.target.value}))}><option value="">请选择已入库景区（自定义景区需先审核名称描述）</option>{existing.map(x=><option key={x.id} value={x.id}>{x.name}（{x.province} {x.city}）</option>)}</select></label><div className="flex gap-3">
+          {status === "pending" && <><div>关联景区<AttractionLookup items={existing} disabled={busy} value={targetId} onChange={id=>setTargets(current=>({...current,[row.id]:id}))} /></div><div className="flex gap-3">
             <button className="rounded px-4 py-2 bg-[#54745e] text-white disabled:opacity-50" type="button" disabled={busy||!targetId||!row.reviewImage} onClick={()=>decide({...row}, "approve")}>同意并设为正式配图</button>
             <button className="border rounded px-4 py-2" type="button" disabled={busy} onClick={()=>{if(window.confirm("拒绝此图片申请？"))void decide(row,"reject");}}>拒绝</button>
           </div></>}
@@ -52,16 +53,16 @@ export function AttractionReviews() {
         <p className="text-xs mb-3">{new Date(row.created_at).toLocaleString("zh-CN")}</p>
         <p className="mb-3">{row.keywords.includes("review-kind:price") ? "门票报价申请" : "景区描述申请"}</p>
         {matches.length > 0 && <p className="text-sm text-[#ad5a22] mb-3">可能已有同名景区，请核对：{matches.map(x => x.name + "（" + x.province + x.city + "）").join("、")}</p>}
-        {status === "pending" && <label className="block mb-3">入库方式<select className="block border p-2 w-full" value={targets[row.id] || ""} disabled={busy} onChange={e => {
-          const target = existing.find(x => x.id === e.target.value);
-          setTargets(current => ({ ...current, [row.id]: e.target.value }));
+        {status === "pending" && <div className="block mb-3">入库方式 / 关联已有景区<AttractionLookup items={existing} allowNew value={targets[row.id] || ""} disabled={busy} onChange={id => {
+          const target = existing.find(x => x.id === id);
+          setTargets(current => ({ ...current, [row.id]: id }));
           if (target) {
             edit(row.id, { province: target.province, city: target.city });
             const previous = parsePrices(target.keywords) || getProjectQuotePrices({ id: target.id, name: target.name });
             const tickets = charges.filter(p => p.group === "ticket");
             setPrices(current => ({ ...current, [row.id]: [...(tickets.length ? tickets : previous.filter(p => p.group === "ticket")), ...previous.filter(p => p.group === "extra")] }));
           }
-        }}><option value="">新增为正式景区</option>{existing.map(x => <option key={x.id} value={x.id}>关联已有：{x.name}（{x.province} {x.city}）</option>)}</select></label>}
+        }} /></div>}
         <label className="block mb-3">景区名称<input className="block w-full border rounded p-2" maxLength={100} disabled={status !== "pending" || busy} value={row.name} onChange={e => edit(row.id, { name: e.target.value })} /></label>
         <label className="block mb-3">描述<textarea style={{ background: "white", color: "#302a25" }} className="block w-full border rounded p-2" rows={4} maxLength={5000} disabled={status !== "pending" || busy} value={row.description} onChange={e => edit(row.id, { description: e.target.value })} /></label>
         <label className="block mb-3">所属区域<select className="block border rounded p-2" disabled={status !== "pending" || busy} value={resolveTravelRegion(row) || ""} onChange={e=>edit(row.id,{region:e.target.value})}><option value="">请选择区域（旧申请）</option>{TRAVEL_REGIONS.map(region => <option key={region.id} value={region.id}>{region.id}</option>)}</select></label>
