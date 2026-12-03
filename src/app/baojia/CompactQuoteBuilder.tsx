@@ -11,12 +11,13 @@ import { chooseQuotePriceOption, effectiveQuotePrice, getProjectQuotePrices, isK
 import type { LibraryItem } from "@/lib/xingcheng/types";
 import { calculateHotelCosts } from "@/lib/xingcheng/hotel-pricing";
 import { createCustomProject, isCustomProject } from "@/lib/xingcheng/custom-project";
+import { createItineraryTransfer, MAX_ITINERARY_DAYS, QUOTE_ITINERARY_PREFIX } from "@/lib/xingcheng/itinerary-transfer";
 import "./compact-quote.css";
 import "./compact-itinerary.css";
 import "./quote-controls.css";
 
 type DraftItem = { id: string; name: string; kind: string; province: string; city: string; day: number; quoteKey: string };
-type Draft = { details?: Record<number, DayDetails>; tripName?: string; items?: DraftItem[]; lodgings?: Array<{ name: string; day: number }> };
+type Draft = { details?: Record<number, DayDetails>; tripName?: string; region?: TravelRegionFilter; items?: DraftItem[]; lodgings?: Array<{ name: string; day: number }> };
 type PriceItem = QuotePriceItem & { id: string; locked: boolean; sourceKey?: string };
 type Hotel = { id: string; name: string; roomRate: number; nights: number };
 type Meal = { id: string; name: string; price: number; count: number };
@@ -77,7 +78,7 @@ export function CompactQuoteBuilder({ library }: { library: LibraryItem[] }) {
       const draft = JSON.parse(raw) as Draft;
       const sourceItems = (draft.items || []).map((item, index) => ({ ...item, quoteKey: `${item.id}-${item.day}-${index}` }));
       setItinerary(sourceItems);
-      const firstRegion = sourceItems.map(item => resolveTravelRegion(item)).find(Boolean);
+      const firstRegion = resolveTravelRegion({ region: draft.region }) || sourceItems.map(item => resolveTravelRegion(item)).find(Boolean);
       if (firstRegion) setSelectedRegion(firstRegion);
       setDayCount(Math.max(1, ...sourceItems.map((item) => item.day), ...Object.keys(draft.details || {}).map(Number)));
       setTitle(draft.tripName ? `${draft.tripName}报价` : "行程报价");
@@ -157,6 +158,25 @@ export function CompactQuoteBuilder({ library }: { library: LibraryItem[] }) {
   };
   const setLodging = (day: number, lodging: string) => {
     setDayDetails((current) => ({ ...current, [day]: { ...(current[day] || { meals: [] }), lodging } }));
+  };
+
+  const openItinerary = () => {
+    const draft = createItineraryTransfer(title, selectedRegion, dayCount, itinerary, dayDetails);
+    const key = crypto.randomUUID();
+    const tab = window.open("about:blank", "_blank");
+    if (!tab) {
+      setMessage("请允许打开新标签页后，再点击生成行程。");
+      return;
+    }
+    try {
+      localStorage.setItem(QUOTE_ITINERARY_PREFIX + key, JSON.stringify(draft));
+      tab.opener = null;
+      tab.location.replace("/xingcheng#quote=" + key);
+      setMessage("已在新标签页打开行程，当前报价保留。");
+    } catch {
+      tab.close();
+      setMessage("无法传送行程，请检查浏览器存储设置后重试。");
+    }
   };
 
   const submitPriceReviews = async () => {
@@ -310,7 +330,7 @@ export function CompactQuoteBuilder({ library }: { library: LibraryItem[] }) {
   return <main className="compact-quote">
     <header className="compact-topbar"><Link href="/xingcheng" className="compact-brand"><Image src="/images/branding/ai-xiaoyao-mark.png" alt="爱逍遥" width={40} height={40} /><span><strong>爱逍遥报价工具</strong><small>单团报价核算</small></span></Link><div style={{ display: "flex", alignItems: "center", gap: 12 }}><Link href="/xingcheng">返回行程生成器</Link><Link href="/admin" className="quote-admin-entry">管理后台<ReviewDot /></Link></div></header>
     <section className="itinerary-summary">
-      <div><span>简版行程</span><input className="itinerary-title" value={title} onChange={(event) => setTitle(event.target.value)} /><label className="day-count">天数<input type="number" min="1" max="15" value={dayCount} onChange={(event) => setDayCount(Math.max(1, Math.min(15, asNumber(Number(event.target.value), 1))))} /></label><label className="day-count">核算人数<input type="number" min="1" value={travelers} onChange={(event) => setTravelers(Math.max(1, asNumber(Number(event.target.value), 1)))} /></label></div>
+      <div><span>简版行程</span><input className="itinerary-title" value={title} onChange={(event) => setTitle(event.target.value)} /><label className="day-count">天数<input type="number" min="1" max={MAX_ITINERARY_DAYS} value={dayCount} onChange={(event) => setDayCount(Math.max(1, Math.min(MAX_ITINERARY_DAYS, asNumber(Number(event.target.value), 1))))} /></label><label className="day-count">核算人数<input type="number" min="1" value={travelers} onChange={(event) => setTravelers(Math.max(1, asNumber(Number(event.target.value), 1)))} /></label></div>
       <nav className="quote-region-picker" aria-label="出行区域">{TRAVEL_REGIONS.map(region => <button type="button" key={region.id} aria-pressed={selectedRegion === region.id} onClick={() => setSelectedRegion(region.id)}>{region.id}</button>)}</nav>
       <p className="quote-help">先输入景区名称，再选择搜索结果；未收录的项目，输入名称后点击「＋自定义项目」。</p>
       {Array.from({ length: dayCount }, (_, index) => index + 1).map((day) => {
@@ -331,6 +351,6 @@ export function CompactQuoteBuilder({ library }: { library: LibraryItem[] }) {
     <section className="itinerary-summary"><label>报价备注<textarea rows={2} style={{display:"block",width:"100%",padding:12}} value={remarks} onChange={e=>setRemarks(e.target.value)}/></label></section>
     {priceReviewRetry && <section className="itinerary-summary"><button type="button" disabled={priceReviewBusy} onClick={submitPriceReviews}>{priceReviewBusy ? "正在提交…" : "重试提交门票审核"}</button></section>}
     {copyFallback && <section className="itinerary-summary"><label>简版报价（点击文字框后全选复制）<textarea aria-label="待复制的简版报价" readOnly rows={12} style={{ display: "block", width: "100%", padding: 12, background: "#fffdf9", color: "#302a25" }} value={copyFallback} onFocus={event => event.target.select()} /></label><button type="button" onClick={() => setCopyFallback("")}>关闭</button></section>}
-    <footer className="quote-result"><div><strong>{title || "未命名报价"}</strong><span>{travelers} 人核算</span></div><div className="quote-export-actions"><button type="button" disabled={exporting} onClick={exportQuote}>详细报价 Word</button><button type="button" disabled={exporting} onClick={copySimpleQuote}>复制简版报价</button></div><small role="status">{message}</small><div><span>团费合计</span><strong>{money.format(totals.total)}</strong></div><div className="highlight"><span>人均报价</span><strong>{money.format(totals.perPerson)}</strong></div></footer>
+    <footer className="quote-result"><div><strong>{title || "未命名报价"}</strong><span>{travelers} 人核算</span></div><div className="quote-export-actions"><button type="button" disabled={exporting} onClick={exportQuote}>详细报价 Word</button><button type="button" disabled={exporting} onClick={copySimpleQuote}>复制简版报价</button><button type="button" disabled={exporting} onClick={openItinerary}>生成行程</button></div><small role="status">{message}</small><div><span>团费合计</span><strong>{money.format(totals.total)}</strong></div><div className="highlight"><span>人均报价</span><strong>{money.format(totals.perPerson)}</strong></div></footer>
   </main>;
 }

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { LibraryItem } from "@/lib/xingcheng/types";
 import { createCustomProject, isCustomProject } from "@/lib/xingcheng/custom-project";
+import { MAX_ITINERARY_DAYS, QUOTE_ITINERARY_PREFIX, readItineraryTransfer } from "@/lib/xingcheng/itinerary-transfer";
 import { ReviewDot } from "@/components/admin/ReviewDot";
 import {
   DEFAULT_TRAVEL_REGION,
@@ -85,6 +86,36 @@ export function XingchengBuilder({ library, lodgingOptions, dataSource = "local"
   const [wordScript, setWordScript] = useState<"simplified" | "hongkongTraditional">("simplified");
   const [exporting, setExporting] = useState(false);
   const [message, setMessage] = useState("");
+  useEffect(() => {
+    const token = /^#quote=([a-f0-9-]{36})$/.exec(window.location.hash)?.[1];
+    if (!token) return;
+    try {
+      const key = QUOTE_ITINERARY_PREFIX + token;
+      const draft = readItineraryTransfer(localStorage.getItem(key));
+      const available = new Set(library.map(item => item.id));
+      const custom = new Map<string, LibraryItem>();
+      const imported = draft.days.map(({ projects, meals, lodging }, index): DayPlan => ({
+        id: index + 1, query: "", touched: false, meals, lodging, photoItems: [],
+        items: projects.map(item => {
+          if (available.has(item.id)) return item.id;
+          const entry = custom.get(item.id) ?? createCustomProject(item.name);
+          if (!entry) return item.id;
+          if (item.kind === "服务") entry.kind = "服务";
+          custom.set(item.id, entry);
+          return entry.id;
+        }),
+      }));
+      localStorage.removeItem(key);
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      setCustomProjects([...custom.values()]);
+      setTripName(draft.name);
+      setSelectedRegion(draft.region);
+      setDays(imported);
+      setMessage("已导入报价行程，可继续编辑并生成 Word 文档。");
+    } catch {
+      setMessage("未能导入行程，请返回报价页重新点击“生成行程”。");
+    }
+  }, [library]);
   const pickImage = (id: string) => { uploadTarget.current = id; photoInput.current?.click(); };
   const chooseImage = async (file?: File) => {
     const id = uploadTarget.current;
@@ -691,7 +722,7 @@ export function XingchengBuilder({ library, lodgingOptions, dataSource = "local"
     const lodgings = days
       .filter((day) => day.lodging && day.lodging !== NO_LODGING_LABEL)
       .map((day) => ({ name: day.lodging, day: day.id }));
-    localStorage.setItem("ai-xiaoyao-quote-draft", JSON.stringify({ tripName: tripName.trim(), items, lodgings, details: Object.fromEntries(days.map(d => [d.id, { meals: d.meals, lodging: d.lodging }])) }));
+    localStorage.setItem("ai-xiaoyao-quote-draft", JSON.stringify({ tripName: tripName.trim(), region: selectedRegion, items, lodgings, details: Object.fromEntries(days.map(d => [d.id, { meals: d.meals, lodging: d.lodging }])) }));
     window.location.href = "/baojia";
   };
 
@@ -744,7 +775,7 @@ export function XingchengBuilder({ library, lodgingOptions, dataSource = "local"
         <label>
           <span>行程天数</span>
           <select value={days.length} onChange={(event) => setDayCount(Number(event.target.value))}>
-            {Array.from({ length: 10 }, (_, index) => index + 1).map((count) => (
+            {Array.from({ length: MAX_ITINERARY_DAYS }, (_, index) => index + 1).map((count) => (
               <option key={count} value={count}>{count} 天</option>
             ))}
           </select>
@@ -813,10 +844,10 @@ export function XingchengBuilder({ library, lodgingOptions, dataSource = "local"
 
                   <div className={`search-box ${invalid ? "field-error" : ""}`}>
                     <div className="selected-items">
-                      {day.items.map((id) => (
+                      {day.items.map((id, index) => (
                         <span
                           className="item-chip"
-                          key={id}
+                          key={`${id}-${index}`}
                           draggable
                           onDragStart={() => { dragRef.current = { dayId: day.id, itemId: id }; }}
                           onDragOver={(event) => event.preventDefault()}
@@ -860,12 +891,12 @@ export function XingchengBuilder({ library, lodgingOptions, dataSource = "local"
                   {invalid && <p className="error-note">请从联想结果中选择，或点击“＋自定义项目”</p>}
 
                   <div className="project-description-editors">
-                    {day.items.map((id) => {
+                    {day.items.map((id, index) => {
                       const item = itemById[id];
                       if (!item) return null;
                       const custom = isCustomProject(item);
                       const modified = day.descriptions?.[id] !== undefined;
-                      return <details key={id} className="project-description-editor" open={custom || undefined}>
+                      return <details key={`${id}-${index}`} className="project-description-editor" open={custom || undefined}>
                         <summary>{item.name} · {custom ? "填写项目描述" : "编辑本次描述"}</summary>
                         <textarea
                           aria-label={`Day${day.id} ${item.name}项目描述`}
