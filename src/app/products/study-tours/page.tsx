@@ -1,9 +1,8 @@
+import { pageMetadata } from "@/lib/marketing-seo";
 import { StudyToursPageContent } from "@/components/products/StudyToursPageContent";
-import { getStudyToursContent } from "@/lib/study-tours-content";
 
-export const metadata = {
-  title: getStudyToursContent("en").metadataTitle,
-};
+
+export const metadata = pageMetadata("/products/study-tours", "en");
 
 export default function StudyToursPage() {
   return <StudyToursPageContent locale="en" />;

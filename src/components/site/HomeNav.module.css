@@ -1,0 +1,57 @@
+.homeHeader {
+  /* The existing padding places the capsule 28/36px down on the first frame. */
+  position: sticky;
+  top: -10px;
+  pointer-events: none;
+}
+
+.homeHeader > div {
+  pointer-events: auto;
+}
+
+:global(html):has(.homeHeader) {
+  scroll-padding-top: 100px;
+}
+
+@media (min-width: 640px) {
+  .homeHeader { top: -18px; }
+  :global(html):has(.homeHeader) { scroll-padding-top: 112px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html):has(.homeHeader) { scroll-behavior: auto; }
+}
+
+.navLabel {
+  position: relative;
+  color: #262626;
+  transition: color 240ms ease;
+}
+
+.navLabel[aria-current] {
+  color: var(--brand-action-green);
+}
+
+.navLabel[aria-current]::before {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -.32rem;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.mobileLabel[aria-current]::before {
+  inset-inline: .75rem;
+  bottom: .42rem;
+}
+
+@media (hover: hover) {
+  .navLabel:not([aria-current]):hover { color: var(--brand-action-blue); }
+}
+
+.navLabel:not([aria-current]):focus-visible { color: var(--brand-action-blue); }
+
+@media (prefers-reduced-motion: reduce) {
+  .navLabel { transition: none; }
+}

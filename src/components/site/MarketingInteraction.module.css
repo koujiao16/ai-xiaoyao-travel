@@ -1,0 +1,57 @@
+/* Filled actions and photography cards keep their own foreground contrast. */
+.scope :where(
+  footer a[href],
+  main a[href]:not(.brand-primary, [class*="bg-"], [aria-current], :has(img, h2, h3)),
+  main .public-button[data-variant="ghost"],
+  main summary
+) {
+  transition: color 240ms ease, background-color 240ms ease;
+}
+
+@media (hover: hover) {
+  .scope :where(
+    footer a[href],
+    main a[href]:not(.brand-primary, [class*="bg-"], [aria-current], :has(img, h2, h3)),
+    main .public-button[data-variant="ghost"],
+    main summary
+  ):hover {
+    color: var(--brand-action-blue);
+  }
+}
+
+.scope :where(
+  footer a[href],
+  main a[href]:not(.brand-primary, [class*="bg-"], [aria-current], :has(img, h2, h3)),
+  main .public-button[data-variant="ghost"],
+  main summary
+):focus-visible {
+  color: var(--brand-action-blue);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.scope main details[open] > summary { color: var(--brand-action-green); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scope :where(footer a[href], main a[href], main summary) { transition-duration: 0s; }
+}
+
+.scope :global(.public-product-card) {
+  transition: border-color 260ms ease, box-shadow 260ms ease;
+}
+
+@media (hover: hover) {
+  .scope :global(.public-product-card):hover {
+    border-color: #90bab9;
+    box-shadow: 0 12px 30px rgb(24 60 67 / 12%);
+  }
+  .scope main :global(.public-button)[data-variant="secondary"]:hover { color: var(--brand-action-blue); }
+  .scope main :global(.public-button)[data-variant="secondaryDark"]:hover {
+    background-color: var(--brand-action-green);
+    color: white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scope :global(.public-product-card) { transition: none; }
+}

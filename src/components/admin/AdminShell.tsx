@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 
 const NAV = [
   { href: "/admin", label: "景区审核", exact: true },
+  { href: "/admin/newsletter", label: "邮件订阅", exact: true },
 ];
 
 export function AdminShell({

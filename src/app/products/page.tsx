@@ -1,3 +1,5 @@
+import rhythm from "@/components/site/MarketingRhythm.module.css";
+import { pageMetadata } from "@/lib/marketing-seo";
 import { Container } from "@/components/ui/Container";
 import { FeatureCard } from "@/components/ui/FeatureCard";
 import { Section } from "@/components/ui/Section";
@@ -5,21 +7,21 @@ import { Title } from "@/components/ui/Title";
 import { ProductCard } from "@/components/products/ProductCard";
 import { getAllProducts } from "@/data/products";
 
-export const metadata = {
-  title: "Product Lines",
-};
+
+export const metadata = pageMetadata("/products", "en");
 
 export default function ProductsOverviewPage() {
-  const itineraryProducts = [...getAllProducts()].sort(
+  const itineraryProducts = [...getAllProducts()].filter(product => product.id === "shaanxi-henan-heritage-8d").sort(
     (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
   );
 
   return (
-    <main>
-      <Section tone="navy" className="border-b border-white/10">
+    <main className={rhythm.stack}>
+      <Section tone="navy" className="border-b border-[var(--marketing-border)]">
         <Container>
           <div className="py-10 sm:py-14">
             <Title
+              as="h1"
               eyebrow="Products"
               title="Product Lines"
               description="We provide China travel products for different markets, group types and seasons, including classic routes, destination products, study tours, corporate programs, special interest travel and cruise group services."
@@ -30,14 +32,14 @@ export default function ProductsOverviewPage() {
       </Section>
 
       {itineraryProducts.length > 0 ? (
-        <Section tone="ivory">
+        <Section tone="ivory" className={rhythm.module}>
           <Container>
             <Title
               eyebrow="Itineraries"
               title="Featured Programs"
               description="Structured destination programs ready for partner quoting, with day-by-day itineraries and downloadable PDF packs."
             />
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            <div className={`${rhythm.body} grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6`}>
               {itineraryProducts.map((product) => (
                 <ProductCard key={product.id} product={product} locale="en" />
               ))}
@@ -46,7 +48,7 @@ export default function ProductsOverviewPage() {
         </Section>
       ) : null}
 
-      <Section tone={itineraryProducts.length > 0 ? "navy" : "ivory"}>
+      <Section tone={itineraryProducts.length > 0 ? "navy" : "ivory"} className={rhythm.module}>
         <Container>
           {itineraryProducts.length > 0 ? (
             <Title
@@ -59,7 +61,7 @@ export default function ProductsOverviewPage() {
           <div
             className={
               itineraryProducts.length > 0
-                ? "mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                ? `${rhythm.body} grid gap-4 sm:grid-cols-2 lg:grid-cols-3`
                 : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
             }
           >

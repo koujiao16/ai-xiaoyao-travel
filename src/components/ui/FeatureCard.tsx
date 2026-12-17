@@ -30,7 +30,7 @@ export function FeatureCard({
   const content = (
     <div
       className={cn(
-        "group rounded-xl2 border p-6",
+        "public-feature-card group rounded-xl2 border p-6",
         tone === "ivory" ? "shadow-[0_4px_24px_rgba(15,23,42,0.06)]" : "shadow-[0_4px_24px_rgba(0,0,0,0.12)]",
         hoverMotion,
         card

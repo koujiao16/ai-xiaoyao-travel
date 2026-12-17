@@ -46,7 +46,7 @@ export function ImageAttributionsPageContent({ locale }: { locale: SiteLocale })
             {attractionImageAttributions.map((item, index) => (
               <article
                 key={item.id}
-                className="overflow-hidden rounded-xl2 border border-navy-900/10 bg-white shadow-soft"
+                className="overflow-hidden rounded-xl2 border border-[var(--marketing-border)] bg-white shadow-[var(--marketing-shadow)]"
               >
                 <div className="relative aspect-[5/3] bg-ivory-200">
                   <Image
@@ -61,19 +61,19 @@ export function ImageAttributionsPageContent({ locale }: { locale: SiteLocale })
                   />
                 </div>
                 <div className="space-y-3 p-5 sm:p-6">
-                  <h3 className="font-[family-name:var(--font-display)] text-xl tracking-tightish text-navy-950">
+                  <h3 className="font-[family-name:var(--font-display)] text-xl tracking-tightish text-[color:var(--marketing-muted)]">
                     {locale === "zh" ? item.nameZh : item.nameEn}
                   </h3>
-                  <dl className="grid gap-2 text-sm leading-relaxed text-navy-900/75">
+                  <dl className="grid gap-2 text-sm leading-relaxed text-[color:var(--marketing-muted)]">
                     <div>
-                      <dt className="text-xs uppercase tracking-[0.14em] text-navy-900/45">{t.author}</dt>
+                      <dt className="text-xs uppercase tracking-[0.14em] text-[color:var(--marketing-muted)]">{t.author}</dt>
                       <dd>{item.author}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs uppercase tracking-[0.14em] text-navy-900/45">{t.license}</dt>
+                      <dt className="text-xs uppercase tracking-[0.14em] text-[color:var(--marketing-muted)]">{t.license}</dt>
                       <dd>
                         <a
-                          className="text-navy-950 underline decoration-navy-900/20 underline-offset-4 hover:decoration-gold-500"
+                          className="text-[color:var(--marketing-muted)] underline decoration-navy-900/20 underline-offset-4 hover:decoration-gold-500"
                           href={item.licenseUrl}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -83,10 +83,10 @@ export function ImageAttributionsPageContent({ locale }: { locale: SiteLocale })
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs uppercase tracking-[0.14em] text-navy-900/45">{t.source}</dt>
+                      <dt className="text-xs uppercase tracking-[0.14em] text-[color:var(--marketing-muted)]">{t.source}</dt>
                       <dd>
                         <a
-                          className="break-all text-navy-950 underline decoration-navy-900/20 underline-offset-4 hover:decoration-gold-500"
+                          className="break-all text-[color:var(--marketing-muted)] underline decoration-navy-900/20 underline-offset-4 hover:decoration-gold-500"
                           href={item.sourcePage}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -96,15 +96,15 @@ export function ImageAttributionsPageContent({ locale }: { locale: SiteLocale })
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs uppercase tracking-[0.14em] text-navy-900/45">{t.credit}</dt>
+                      <dt className="text-xs uppercase tracking-[0.14em] text-[color:var(--marketing-muted)]">{t.credit}</dt>
                       <dd>{item.credit}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs uppercase tracking-[0.14em] text-navy-900/45">{t.modification}</dt>
+                      <dt className="text-xs uppercase tracking-[0.14em] text-[color:var(--marketing-muted)]">{t.modification}</dt>
                       <dd>{item.modification}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs uppercase tracking-[0.14em] text-navy-900/45">{t.file}</dt>
+                      <dt className="text-xs uppercase tracking-[0.14em] text-[color:var(--marketing-muted)]">{t.file}</dt>
                       <dd>
                         <code className="text-xs">{item.file}</code>
                       </dd>

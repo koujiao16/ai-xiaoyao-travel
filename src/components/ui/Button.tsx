@@ -5,7 +5,7 @@ type Variant = "primary" | "secondary" | "secondaryDark" | "ghost";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-gold-400 text-navy-950 hover:bg-gold-300 shadow-card border border-gold-300/40",
+    "brand-primary border border-transparent",
   secondary:
     "bg-white/5 text-ivory-100 hover:bg-white/10 border border-white/10",
   secondaryDark:
@@ -33,10 +33,11 @@ export function ButtonLink({
   return (
     <Link
       href={href}
+      data-variant={variant}
       onClick={onClick}
       {...(openInNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
-        "inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950",
+        "public-button inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950",
         styles[variant],
         className
       )}

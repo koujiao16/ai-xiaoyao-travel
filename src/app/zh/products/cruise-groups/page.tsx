@@ -1,9 +1,8 @@
+import { pageMetadata } from "@/lib/marketing-seo";
 import { CruiseGroupsPageContent } from "@/components/products/CruiseGroupsPageContent";
-import { getCruiseGroupsContent } from "@/lib/cruise-groups-content";
 
-export const metadata = {
-  title: getCruiseGroupsContent("zh").metadataTitle,
-};
+
+export const metadata = pageMetadata("/products/cruise-groups", "zh");
 
 export default function ZhCruiseGroupsPage() {
   return <CruiseGroupsPageContent locale="zh" />;

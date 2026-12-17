@@ -26,6 +26,6 @@ export function toEnPath(pathname: string): string {
 /** Prefix internal paths when rendering Chinese pages */
 export function localePath(path: string, locale: SiteLocale): string {
   if (locale === "en") return path;
-  if (path === "/") return "/zh";
+  if (path === "/" || path.startsWith("/#")) return `/zh${path.slice(1)}`;
   return `/zh${path}`;
 }

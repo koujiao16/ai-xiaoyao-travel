@@ -1,62 +1,21 @@
-import { Container } from "@/components/ui/Container";
-import { PageHero } from "@/components/ui/PageHero";
-import { Section } from "@/components/ui/Section";
-import { Title } from "@/components/ui/Title";
+import { proposalHref, fleetHref } from "@/lib/public-links";
+import rhythm from "@/components/site/MarketingRhythm.module.css";
+import { pageMetadata } from "@/lib/marketing-seo";
 import { ButtonLink } from "@/components/ui/Button";
-import { zhCases } from "@/lib/zh/cases";
+import { OurWork } from "@/components/home/OurWork";
+import { Container } from "@/components/ui/Container";
 
-export const metadata = { title: "精选接待案例" };
+export const metadata = pageMetadata("/cases", "zh");
 
-export default function ZhCasesPage() {
-  return (
-    <main>
-      <PageHero eyebrow={zhCases.eyebrow} title={zhCases.title} description={zhCases.description} />
-
-      <Section tone="ivory">
-        <Container>
-          <Title
-            eyebrow={zhCases.categoriesEyebrow}
-            title={zhCases.categoriesTitle}
-            description={zhCases.categoriesDescription}
-          />
-          <div className="mt-8 flex flex-wrap gap-2">
-            {zhCases.categories.map((x) => (
-              <span
-                key={x}
-                className="rounded-full border border-navy-900/10 bg-white px-4 py-2 text-sm text-navy-900/75 shadow-soft"
-              >
-                {x}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-12">
-            <Title
-              eyebrow={zhCases.examplesEyebrow}
-              title={zhCases.examplesTitle}
-              description={zhCases.examplesDescription}
-            />
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {zhCases.examples.map((example) => (
-                <div
-                  key={example}
-                  className="rounded-xl2 border border-navy-900/10 bg-white p-6 shadow-soft"
-                >
-                  <div className="text-base font-semibold tracking-tightish text-navy-950">
-                    {example}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-10">
-            <ButtonLink href="/zh/contact" variant="secondaryDark">
-              {zhCases.cta}
-            </ButtonLink>
-          </div>
-        </Container>
-      </Section>
-    </main>
-  );
+export default function CasesPage() {
+  return <main>
+    <Container className="pt-12 sm:pt-16">
+      <h1 className="text-4xl text-[#183c43] sm:text-6xl">团队接待实录</h1>
+    </Container>
+    <OurWork locale="zh" details />
+    <div className={rhythm.module}><Container className="flex flex-wrap gap-3">
+      <ButtonLink href={fleetHref("zh")} variant="secondaryDark">车辆与地接运营</ButtonLink>
+      <ButtonLink href={proposalHref("zh")} variant="primary">咨询团队接待</ButtonLink>
+    </Container></div>
+  </main>;
 }

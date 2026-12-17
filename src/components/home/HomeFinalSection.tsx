@@ -1,72 +1,30 @@
-import { HomeContactActions, type HomeContactLabels } from "@/components/home/HomeContactActions";
-import { HomeOfficeLocationsSection } from "@/components/home/HomeOfficeLocationsSection";
-import { SiteFooterContent } from "@/components/site/SiteFooterContent";
-import { Container } from "@/components/ui/Container";
+import rhythm from "@/components/site/MarketingRhythm.module.css";
+import { SectionIcon } from "@/components/ui/SectionIcon";
+import { ProposalForm } from "@/components/contact/ProposalForm";
 import type { SiteLocale } from "@/lib/locale-paths";
 
 /**
- * Homepage-only final CTA + footer (English & Chinese).
+ * Homepage inquiry (English and Chinese).
  */
-export function HomeFinalSection({
-  locale,
-  title,
-  description,
-  labels,
-  contactHref,
-}: {
-  locale: SiteLocale;
-  title: string;
-  description: string;
-  labels: HomeContactLabels;
-  contactHref: string;
-}) {
+export function HomeFinalSection({ locale }: { locale: SiteLocale }) {
+  const isZh = locale === "zh";
   return (
-    <section
-      aria-labelledby="home-final-cta-heading"
-      className="relative overflow-hidden border-t border-gold-400/20 text-ivory-100"
-      style={{
-        background: "linear-gradient(180deg, #07101c 0%, #0b1320 55%, #05070d 100%)",
-      }}
-    >
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/45 to-transparent"
-        aria-hidden
-      />
-
-      <Container className="relative pt-12 pb-9 sm:pt-16 sm:pb-10">
-        <div className="relative mx-auto max-w-3xl">
-          <div
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[min(100%,22rem)] w-[min(100%,28rem)] -translate-x-1/2 -translate-y-[38%] bg-[radial-gradient(ellipse_at_center,rgba(201,168,106,0.14),transparent_68%)]"
-            aria-hidden
-          />
-
-          <div className="relative overflow-hidden rounded-[32px] border border-white/[0.12] bg-white/[0.04] shadow-[0_10px_48px_rgba(0,0,0,0.22)] ring-1 ring-inset ring-white/[0.06]">
-            <div className="px-6 py-9 text-center sm:px-10 sm:py-11">
-              <h2
-                id="home-final-cta-heading"
-                className="font-[family-name:var(--font-display)] text-2xl tracking-tightish text-ivory-50 sm:text-[1.875rem]"
-              >
-                {title}
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ivory-100/70 sm:text-[0.9375rem]">
-                {description}
-              </p>
-
-              <HomeContactActions
-                labels={labels}
-                contactHref={contactHref}
-                showProposal={false}
-                variant="closing"
-                className="mt-8 sm:mt-9"
-              />
-            </div>
-
-            <SiteFooterContent locale={locale} integrated />
-          </div>
+    <section id="request-proposal" aria-labelledby="home-final-cta-heading" className={`${rhythm.module} bg-[#F7F7F4] px-5 text-center text-[#262626] sm:px-8`}>
+      <div className="mx-auto max-w-4xl">
+        <p className="flex items-center justify-center gap-3 text-xs font-medium tracking-[0.18em] text-[#62625d]"><SectionIcon theme="proposal" />{isZh ? "合作从这里开始" : "LET'S WORK TOGETHER"}</p>
+        <h2 id="home-final-cta-heading" className="mx-auto mt-5 max-w-3xl text-[clamp(2rem,4.5vw,4rem)] font-medium leading-[1.15] tracking-tight [text-wrap:balance]">
+          {isZh ? "让我们一起打造下一段中国之旅。" : "Let's build your next China journey."}
+        </h2>
+        <p className={`${rhythm.body} mx-auto max-w-2xl text-base leading-relaxed text-[#62625d] sm:text-lg`}>
+          {isZh ? "告诉我们您的团队需求，由专业本地团队为您制定合适的旅行方案。" : "Tell us your plans. Our local team will take care of the details."}
+        </p>
+        <div className={`${rhythm.body} mx-auto max-w-2xl rounded-[22px] border border-[#b6cdcf] bg-white p-5 sm:p-7`}>
+          <p className="mb-5 text-left text-sm leading-relaxed text-[#62625d]">
+            {isZh ? "填写团队信息，再到 WhatsApp 或邮件应用中核对并发送草稿。" : "Enter your group details, then review and send the draft in WhatsApp or your email app."}
+          </p>
+          <ProposalForm isZh={isZh} />
         </div>
-
-        <HomeOfficeLocationsSection locale={locale} />
-      </Container>
+      </div>
     </section>
   );
 }

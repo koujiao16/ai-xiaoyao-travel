@@ -1,3 +1,5 @@
+import { proposalHref } from "@/lib/public-links";
+import { pageMetadata } from "@/lib/marketing-seo";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -5,9 +7,6 @@ import { Title } from "@/components/ui/Title";
 import { FeatureCard } from "@/components/ui/FeatureCard";
 import { ButtonLink } from "@/components/ui/Button";
 
-export const metadata = {
-  title: "Classic China Routes",
-};
 
 const examples = [
   "Beijing + Xi’an + Shanghai",
@@ -16,6 +15,8 @@ const examples = [
   "Xi’an + Zhengzhou + Luoyang",
   "Harbin + Beijing + Xi’an",
 ];
+
+export const metadata = pageMetadata("/products/classic-china-routes", "en");
 
 export default function ClassicChinaRoutesPage() {
   return (
@@ -39,7 +40,7 @@ export default function ClassicChinaRoutesPage() {
             ))}
           </div>
           <div className="mt-10">
-            <ButtonLink href="/contact" variant="secondaryDark">
+            <ButtonLink href={proposalHref("en")} variant="secondaryDark">
               Get a Proposal
             </ButtonLink>
           </div>

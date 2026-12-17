@@ -1,3 +1,4 @@
+import "server-only";
 import { fallbackAccommodations, fallbackLodgingLabels, NO_LODGING_LABEL } from "@/data/xingcheng/accommodations";
 import { fallbackLibrary } from "@/data/xingcheng/library";
 import { attractionRecordToLibraryItem, fallbackAttractionRecords } from "@/lib/xingcheng/mappers";

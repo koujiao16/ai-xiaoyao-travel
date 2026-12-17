@@ -1,0 +1,72 @@
+.publicSite {
+  --marketing-sans: "Jost Variable", "Xiaoyao SC Subset", "Noto Sans SC Variable", var(--font-inter),
+    "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+  --marketing-heading: "Cormorant Garamond Variable", var(--marketing-sans);
+  --marketing-heading-weight: 500;
+  --marketing-subhead-weight: 500;
+}
+
+.publicSite[data-language="zh"] {
+  --marketing-sans: "Xiaoyao SC Subset", "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei",
+    "Hiragino Sans GB", "Noto Sans CJK SC", var(--font-inter), sans-serif;
+  --marketing-heading: var(--marketing-sans);
+  --marketing-heading-weight: 300;
+  --marketing-subhead-weight: 400;
+}
+
+/* Keep the locale-specific font inside marketing content and away from the Hero and wordmark. */
+.inner, .home main > :not([aria-labelledby="home-hero-heading"]), .home > :global(#request-proposal), .publicSite footer {
+  --font-display: var(--marketing-heading);
+  --marketing-editorial: var(--marketing-heading);
+  font-family: var(--marketing-sans);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.publicSite > header :is(nav a:not(:global(.brand-primary)), a:global(.brand-primary), a[lang], button) {
+  font-family: var(--marketing-sans);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.publicSite > header a:global(.brand-primary) { font-weight: 500; }
+
+:is(.inner, .home main > :not([aria-labelledby="home-hero-heading"]), .home > :global(#request-proposal)) :is(h1, h2) {
+  font-family: var(--marketing-heading);
+  font-weight: var(--marketing-heading-weight);
+}
+
+:is(.inner, .home main > :not([aria-labelledby="home-hero-heading"])) :is(h3, h4) {
+  font-weight: var(--marketing-subhead-weight);
+}
+
+.home[data-language="en"] :is(:global(#destinations), :global(#our-work), :global(#selected-journeys)) h3 {
+  font-family: var(--marketing-heading);
+}
+
+.home[data-language="en"] :global(#destinations) h3 {
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+}
+
+.publicSite[data-language="zh"] :is(.inner, .home main > :not([aria-labelledby="home-hero-heading"]), .home > :global(#request-proposal)) :is(h1, h2, h3, h4) {
+  letter-spacing: normal;
+}
+
+.inner :global(#daily-program) h3 button > span > span:nth-child(2) {
+  font-weight: var(--marketing-subhead-weight);
+}
+
+.inner [data-gallery="heritage"] [data-leaving] > span:last-child {
+  font-weight: var(--marketing-subhead-weight);
+}
+
+:is(.inner, .home main > :not([aria-labelledby="home-hero-heading"]), .home > :global(#request-proposal)) :is(button, a:global(.brand-primary)) {
+  font-weight: 500;
+}
+
+.inner :global(#trip-inquiry) input, .inner :global(#trip-inquiry) textarea {
+  font-family: var(--marketing-sans);
+}
+
+.publicSite footer :where([class~="text-xs"], small) { font-size: .8125rem; }

@@ -26,3 +26,22 @@
   scroll-behavior: smooth;
 }
 
+
+/* Logo-derived marketing tokens. Internal tool styles and semantic status colors are untouched. */
+:root {
+  --brand-blue: #2070e0;
+  --brand-cyan: #00c0e0;
+  --brand-green: #10d0a0;
+  --brand-action-blue: #1763c8;
+  --brand-action-green: #087d70;
+}
+.brand-primary {
+  background: linear-gradient(100deg, var(--brand-action-blue), var(--brand-action-green));
+  color: #fff;
+  border-radius: 9999px;
+  border-color: transparent;
+  transition: filter 180ms ease, box-shadow 180ms ease;
+}
+.brand-primary:hover { filter: brightness(1.05); box-shadow: 0 4px 14px rgb(8 125 112 / 15%); }
+.brand-primary:focus-visible { outline: 2px solid var(--brand-action-green); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .brand-primary { transition: none; } }

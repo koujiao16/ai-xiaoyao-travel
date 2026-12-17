@@ -28,7 +28,6 @@ export function BrandCard({
             src={logoSrc}
             alt={logoAlt}
             fill
-            unoptimized
             className="object-contain object-center"
             sizes="(max-width: 768px) 80vw, 280px"
           />

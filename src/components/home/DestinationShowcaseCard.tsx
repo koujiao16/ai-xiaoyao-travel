@@ -1,60 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
 import { IconArrowRight } from "@/components/ui/Icons";
+import styles from "./HomeShowcase.module.css";
+import type { SiteLocale } from "@/lib/locale-paths";
 
-export function DestinationShowcaseCard({
-  title,
-  subtitle,
-  description,
-  href,
-  imageSrc,
-  imageAlt,
-}: {
-  title: string;
-  subtitle: string;
-  description: string;
-  href: string;
-  imageSrc: string;
-  imageAlt: string;
+const details = {
+  northeast: { en: ["Mountains · Forests · Snow", "From the grandeur of Changbai Mountain to Harbin's ice and snow experiences."], zh: ["山川 · 森林 · 冰雪", "从长白山的壮阔风光到哈尔滨的冰雪体验。"] },
+  shaanxi: { en: ["Ancient Capitals · Heritage · Culture", "Explore Xi'an, Qin and Tang civilization, and a rich historical heritage."], zh: ["古都 · 遗产 · 文化", "探索西安古都、秦唐文明与深厚的历史遗产。"] },
+  henan: { en: ["Longmen Grottoes · Shaolin · History", "Discover ancient Luoyang and the heritage of Central China."], zh: ["龙门石窟 · 少林 · 历史", "走进洛阳古都，感受中原文明的历史底蕴。"] },
+};
+
+export function DestinationShowcaseCard({ title, href, imageSrc, imageAlt, locale }: {
+  title: string; subtitle: string; href: string; imageSrc: string; imageAlt: string; locale: SiteLocale;
 }) {
-  return (
-    <Link
-      href={href}
-      className="group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/60"
-    >
-      <div className="relative min-h-[380px] overflow-hidden rounded-xl2 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.28)] sm:min-h-[420px] lg:min-h-[480px]">
-        <Image
-          src={imageSrc}
-          alt={imageAlt}
-          fill
-          unoptimized
-          className="object-cover"
-          sizes="(max-width: 1024px) 100vw, 33vw"
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-[#060f1a]/95 via-[#060f1a]/72 to-transparent"
-          aria-hidden
-        />
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
-          <div className="min-w-0 flex-1 pr-2">
-            <h3 className="font-[family-name:var(--font-display)] text-xl tracking-tightish text-ivory-50 sm:text-2xl">
-              {title}
-            </h3>
-            <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-ivory-100/75 sm:text-[0.8125rem]">
-              {subtitle}
-            </p>
-            <p className="mt-3 max-w-[18rem] text-sm leading-relaxed text-ivory-100/80 sm:max-w-none">
-              {description}
-            </p>
-          </div>
-          <span
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-ivory-50 transition-colors group-hover:border-gold-400/40 group-hover:bg-white/15"
-            aria-hidden="true"
-          >
-            <IconArrowRight className="h-4 w-4" />
-          </span>
-        </div>
+  const key = href.split("/").pop() as keyof typeof details;
+  const [keywords, description] = details[key][locale];
+  return <Link href={href} className={`${styles.card} ${styles.destination} block min-w-0 snap-start rounded-[26px] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#087d70]`}>
+    <div className="relative aspect-[4/5] overflow-hidden rounded-[26px] bg-[#e9e8e2] text-white">
+      <Image src={imageSrc} alt={imageAlt} fill unoptimized className={`${styles.photo} object-cover object-center`} sizes="(min-width: 1152px) 350px, (min-width: 1024px) 30vw, (min-width: 640px) 65vw, 85vw" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,24,25,0.92)_0%,rgba(10,24,25,0.7)_32%,rgba(10,24,25,0.2)_62%,transparent_82%)]" />
+      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
+        <div className="flex flex-wrap gap-1.5">{keywords.split(" · ").map(tag => <span key={tag} className="rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-[10px] leading-snug">{tag}</span>)}</div>
+        <h3 className={`${styles.title} mt-3 text-xl font-medium leading-tight tracking-tight sm:text-[1.75rem]`}>{title}</h3>
+        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/90 sm:text-sm">{description}</p>
+        <div className={`${styles.action} mt-4 flex items-center justify-between gap-3 border-t pt-3 text-xs font-medium`}><span>{locale === "zh" ? "探索目的地" : "Explore Destination"}</span><span className={`${styles.arrow} inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full`} aria-hidden="true"><IconArrowRight className="h-4 w-4" /></span></div>
       </div>
-    </Link>
-  );
+    </div>
+  </Link>;
 }

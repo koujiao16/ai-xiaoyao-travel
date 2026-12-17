@@ -1,9 +1,8 @@
+import { pageMetadata } from "@/lib/marketing-seo";
 import { InboundGroupsPageContent } from "@/components/products/InboundGroupsPageContent";
-import { getInboundGroupsContent } from "@/lib/inbound-groups-content";
 
-export const metadata = {
-  title: getInboundGroupsContent("zh").metadataTitle,
-};
+
+export const metadata = pageMetadata("/products/inbound-groups", "zh");
 
 export default function ZhInboundGroupsPage() {
   return <InboundGroupsPageContent locale="zh" />;

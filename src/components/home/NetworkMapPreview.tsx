@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
-import { Media } from "@/components/ui/Media";
 import { cn } from "@/lib/cn";
 
 function IconExpand({ className }: { className?: string }) {
@@ -63,9 +62,12 @@ export function NetworkMapPreview({
           "md:hover:shadow-[0_18px_48px_rgba(15,23,42,0.14)]"
         )}
       >
-        <Media
+        <Image
           src={src}
           alt={alt}
+          fill
+          quality={85}
+          sizes="(min-width: 1280px) 605px, (min-width: 1024px) 48vw, 95vw"
           className="object-contain transition-transform duration-300 md:group-hover:scale-[1.02]"
         />
         <span className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-[rgba(15,23,42,0.1)] bg-white/90 px-3 py-1.5 text-xs tracking-wide text-navy-900/65 shadow-sm backdrop-blur-sm">

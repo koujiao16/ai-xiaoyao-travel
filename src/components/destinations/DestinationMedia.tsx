@@ -13,15 +13,15 @@ export function DestinationImagePlaceholder({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-xl2 border border-navy-900/10 bg-gradient-to-br from-navy-900/90 via-navy-950 to-navy-900/95",
-        variant === "vertical" && "bg-gradient-to-b from-navy-900/85 via-navy-950 to-navy-900",
+        "relative overflow-hidden rounded-xl2 border border-[#dfe4dc] bg-[#edf1e9]",
+        variant === "vertical" && "bg-[#edf1e9]",
         className
       )}
       aria-hidden
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,168,106,0.1),transparent_72%)]" />
+      <div className="absolute inset-0 bg-transparent" />
       <div className="absolute inset-0 flex items-center justify-center p-4">
-        <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[10px] font-medium tracking-[0.14em] uppercase text-ivory-100/50">
+        <span className="rounded-full border border-[#dfe4dc] bg-white px-3 py-1 text-[10px] font-medium tracking-[0.14em] uppercase text-[#626b63]">
           {label}
         </span>
       </div>

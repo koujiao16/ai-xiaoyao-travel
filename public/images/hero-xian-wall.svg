@@ -23,7 +23,4 @@
   <g opacity="0.42">
     <path d="M260 820c180-120 420-190 700-190s520 70 700 190" fill="none" stroke="#F9F3E6" stroke-opacity="0.25" stroke-width="3"/>
   </g>
-  <text x="96" y="980" fill="#F9F3E6" fill-opacity="0.5" font-family="ui-sans-serif, system-ui" font-size="18" letter-spacing="4">
-    PLACEHOLDER · HERO IMAGE
-  </text>
 </svg>

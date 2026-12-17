@@ -1,0 +1,58 @@
+/* Scoped public-inner-page tokens. No home, tool, database or global utility overrides. */
+.page {
+  --marketing-bg: #F7F7F4;
+  --marketing-surface: #FFFFFF;
+  --marketing-text: #262626;
+  --marketing-muted: #626b63;
+  --marketing-border: #dfe4dc;
+  --marketing-accent: #087D70;
+  --marketing-shadow: 0 4px 18px rgb(38 38 38 / 5%);
+  --marketing-editorial: var(--font-display), "Songti SC", "Noto Serif SC", STSong, SimSun, serif;
+  --marketing-nav-offset: 112px;
+  color-scheme: light;
+  min-height: 100vh;
+  background: var(--marketing-bg);
+  color: var(--marketing-text);
+  font-family: var(--font-inter), "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.page :global(.public-container) { max-width: 1280px; }
+.page :global(.public-section) {
+  background: var(--marketing-bg);
+  color: var(--marketing-text);
+  scroll-margin-top: calc(var(--marketing-nav-offset) + 24px);
+}
+.content :where(h1,h2) { font-family: var(--marketing-editorial); }
+.page :global(.public-title-block) h2 { color: var(--marketing-text); font-family: var(--marketing-editorial); }
+.page :global(.public-title-block) p { color: var(--marketing-muted); }
+.page :global(.public-feature-card), .page :global(.public-stat), .page :global(.public-cta-box) {
+  border-color: var(--marketing-border);
+  border-radius: 18px;
+  background: var(--marketing-surface);
+  color: var(--marketing-text);
+  box-shadow: var(--marketing-shadow);
+}
+.page :global(.public-feature-card) h3, .page :global(.public-stat) > div:first-child, .page :global(.public-cta-box) h3 { color: var(--marketing-text); }
+.page :global(.public-feature-card) p, .page :global(.public-stat) > div:last-child, .page :global(.public-cta-box) p { color: var(--marketing-muted); }
+.page :global(.public-feature-card) [aria-hidden] { color: var(--marketing-accent); background: #e8f3ef; border-color: #d4e4dc; }
+.page :global(.public-button)[data-variant="secondary"] { color: var(--marketing-accent); background: white; border-color: #a7c8bc; }
+.page :global(.public-button)[data-variant="secondaryDark"] { color: white; background: #262626; border-color: #262626; }
+.page :global(.public-button)[data-variant="ghost"] { color: var(--marketing-accent); }
+.page :global(.public-button):focus-visible { outline: 2px solid var(--marketing-accent); outline-offset: 4px; }
+.content :where(nav.sticky) { top: var(--marketing-nav-offset); }
+.content :where(aside#trip-inquiry) { top: calc(var(--marketing-nav-offset) + 12px); }
+.content :where([id]) { scroll-margin-top: calc(var(--marketing-nav-offset) + 64px); }
+.content :global(.marketing-reading) { max-width: 880px; }
+.content :global(.marketing-photo-hero) { margin: 16px 20px 0; border-radius: 24px; }
+@media(min-width:640px) { .content :global(.marketing-photo-hero) { margin-inline: 32px; } }
+@media(prefers-reduced-motion:reduce) {
+  .page :global(.public-feature-card), .page :global(.public-button) { transition: none; }
+}
+/* The inner-page footer retains its exact company data and link structure. */
+.page :global(.public-footer) :where(div,p,span,a) { color: var(--marketing-muted); }
+.page :global(.public-footer) a:hover, .page :global(.public-footer) a:focus-visible { color: var(--brand-action-blue); }
+.page :global(.public-footer) footer { background: white; }
+.page :global(.public-footer) [aria-hidden] { display: none; }
+.page :global(.public-product-card) { border-radius: 20px; border-color: var(--marketing-border); box-shadow: var(--marketing-shadow); }
+.page :global(.public-product-card) h3 { font-family: var(--marketing-editorial); }
+.content :where(input,textarea,select) { font-family: inherit; }
+.page :global(.public-button):focus-visible { --tw-ring-color: #087d70; --tw-ring-offset-color: #F7F7F4; }

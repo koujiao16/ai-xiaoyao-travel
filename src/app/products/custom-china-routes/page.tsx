@@ -1,9 +1,8 @@
+import { pageMetadata } from "@/lib/marketing-seo";
 import { CustomChinaRoutesPageContent } from "@/components/products/CustomChinaRoutesPageContent";
-import { getCustomChinaRoutesContent } from "@/lib/custom-china-routes-content";
 
-export const metadata = {
-  title: getCustomChinaRoutesContent("en").metadataTitle,
-};
+
+export const metadata = pageMetadata("/products/custom-china-routes", "en");
 
 export default function CustomChinaRoutesPage() {
   return <CustomChinaRoutesPageContent locale="en" />;

@@ -12,7 +12,7 @@ export function Stat({
   return (
     <div
       className={cn(
-        "rounded-xl2 border border-navy-900/10 bg-white px-5 py-4 shadow-soft",
+        "public-stat rounded-xl2 border border-navy-900/10 bg-white px-5 py-4 shadow-soft",
         className
       )}
     >

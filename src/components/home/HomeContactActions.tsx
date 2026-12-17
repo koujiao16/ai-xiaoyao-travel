@@ -1,5 +1,6 @@
 "use client";
 
+import { proposalHref } from "@/lib/public-links";
 import Image from "next/image";
 import { useState } from "react";
 import { QrLightbox } from "@/components/contact/QrLightbox";
@@ -61,7 +62,7 @@ function HomeQrPreview({
             )}
             aria-hidden={!idLine}
           >
-            {idLine || "ID placeholder"}
+            {idLine}
           </span>
         ) : idLine ? (
           <span className="mt-0.5 text-[10px] leading-snug text-navy-900/55">{idLine}</span>
@@ -122,7 +123,7 @@ const defaultLabels: HomeContactLabels = {
 export function HomeContactActions({
   className,
   labels: labelsProp,
-  contactHref = "/contact",
+  contactHref = proposalHref("en"),
   showProposal = true,
   variant = "default",
 }: {

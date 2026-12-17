@@ -15,6 +15,7 @@ export type HomeContent = {
     eyebrow?: string;
     title: string;
     description: string;
+    nationwideDescription?: string;
     stats: { label: string; value: string }[];
     imageAlt: string;
     clickToEnlarge: string;
@@ -81,6 +82,7 @@ export const homeContentEn: HomeContent = {
     imageAlt: "Xiaoyao Travel premium destination operations",
   },
   network: {
+    nationwideDescription: "Beyond our four self-operated destinations, we also provide customized itineraries, local arrangements, and quotations for other regions and multi-city journeys across China through our partner network.",
     eyebrow: "Operations",
     title: "Multi-region Operation Network",
     description:
@@ -94,14 +96,13 @@ export const homeContentEn: HomeContent = {
     clickToEnlarge: "Click to enlarge",
   },
   destinations: {
-    eyebrow: "Destinations",
-    title: "Destination Capabilities",
+    title: "Our Destinations",
     description:
-      "Three core destination regions support multi-city China programs and different types of group reception.",
+      "Three regions. Local expertise. Extraordinary journeys.",
     cards: [
       {
         title: "Northeast China",
-        subtitle: "Heilongjiang & Jilin",
+        subtitle: "Forests · Snow · Mountains",
         description:
           "Ice and snow tourism, natural landscapes, border culture and seasonal travel experiences.",
         href: "/destinations/northeast",
@@ -110,7 +111,7 @@ export const homeContentEn: HomeContent = {
       },
       {
         title: "Shaanxi",
-        subtitle: "Ancient Capital Region",
+        subtitle: "History · Culture · Heritage",
         description:
           "Ancient capital culture, world heritage sites, study tour resources and premium destination services.",
         href: "/destinations/shaanxi",
@@ -119,7 +120,7 @@ export const homeContentEn: HomeContent = {
       },
       {
         title: "Henan",
-        subtitle: "Central China",
+        subtitle: "Ancient Capitals · Culture",
         description:
           "Central China culture, world heritage sites, historical experiences and regional travel connections.",
         href: "/destinations/henan",
@@ -239,6 +240,7 @@ export const homeContentZh: HomeContent = {
     imageAlt: "逍遥旅游中国目的地运营服务",
   },
   network: {
+    nationwideDescription: "立足四大自营目的地，依托广泛的合作网络，我们亦可为中国其他省份及跨省联线团队提供行程定制、地接安排与专业报价服务。",
     title: "多区域运营网络",
     description:
       "依托4大自营目的地、集团内30+外办公司及11家集团内其他地接公司，爱逍遥旅游为 B2B 合作伙伴提供稳定、灵活、可信赖的中国目的地接待与旅游运营服务。",
@@ -251,12 +253,12 @@ export const homeContentZh: HomeContent = {
     clickToEnlarge: "点击放大",
   },
   destinations: {
-    title: "目的地能力",
-    description: "三大核心目的地支持中国多城市联线与不同类型团队接待。",
+    title: "我们的目的地",
+    description: "三大区域，本地专长，非凡旅程。",
     cards: [
       {
         title: "中国东北",
-        subtitle: "Northeast China",
+        subtitle: "森林 · 冰雪 · 山峦",
         description: "冰雪旅游、自然风光、边境文化与季节性旅行体验。",
         href: "/destinations/northeast",
         imageSrc: "/images/northeast-destination-hero.png",
@@ -264,7 +266,7 @@ export const homeContentZh: HomeContent = {
       },
       {
         title: "陕西",
-        subtitle: "Shaanxi",
+        subtitle: "历史 · 文化 · 遗产",
         description: "古都文化、世界遗产、研学资源与高端目的地服务。",
         href: "/destinations/shaanxi",
         imageSrc: "/images/shaanxi-destination-hero.png",
@@ -272,7 +274,7 @@ export const homeContentZh: HomeContent = {
       },
       {
         title: "河南",
-        subtitle: "Henan",
+        subtitle: "古都 · 文化",
         description: "中原文化、世界遗产、历史体验与区域旅游联动。",
         href: "/destinations/henan",
         imageSrc: "/images/henan-destination-hero.png",

@@ -1,23 +1,27 @@
 "use client";
 
+import { isInternalToolPath, isHomePath } from "@/lib/site-route-scope";
+
 import Image from "next/image";
+import { HomeNav } from "./HomeNav";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { LanguageSwitch } from "@/components/site/LanguageSwitch";
+import { destinationsHref, proposalHref } from "@/lib/public-links";
 import { isZhPath } from "@/lib/locale-paths";
 import { zhCta, zhNav } from "@/lib/zh/nav";
 import { cn } from "@/lib/cn";
 
 const navEn = [
   { href: "/", label: "Home" },
-  { href: "/destinations", label: "Destinations" },
+  { href: destinationsHref("en"), label: "Destinations" },
   { href: "/products", label: "Products" },
   { href: "/cases", label: "Cases" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: proposalHref("en"), label: "Request a Proposal" },
 ];
 
 function MenuIcon({ open }: { open: boolean }) {
@@ -43,7 +47,7 @@ export function SiteNav() {
   const pathname = usePathname();
   const isZh = isZhPath(pathname);
   const nav = isZh ? zhNav : navEn;
-  const contactHref = isZh ? "/zh/contact" : "/contact";
+  const contactHref = proposalHref(isZh ? "zh" : "en");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -52,6 +56,8 @@ export function SiteNav() {
       document.body.style.overflow = "";
     };
   }, [menuOpen]);
+
+  if (!isInternalToolPath(pathname)) return <HomeNav key={pathname} isZh={isZh} mode={isHomePath(pathname) ? "home" : "page"} />;
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-950/80 backdrop-blur">
@@ -71,8 +77,9 @@ export function SiteNav() {
               sizes="36px"
             />
           </span>
-          <span className="truncate text-sm font-medium tracking-tightish text-ivory-50">
-            Ai Xiaoyao
+          <span className="flex flex-wrap items-baseline gap-x-2 text-ivory-50">
+            <span className="text-base font-semibold tracking-tightish sm:text-xl">爱逍遥旅游</span>
+            <span className="text-[10px] sm:text-xs">Ai Xiaoyao</span>
           </span>
         </Link>
 
@@ -83,7 +90,7 @@ export function SiteNav() {
               href={i.href}
               className={cn(
                 "text-sm text-ivory-100/70 transition-colors hover:text-ivory-50",
-                i.href.includes("/contact") ? "hidden" : ""
+                i.href === contactHref ? "hidden" : ""
               )}
             >
               {i.label}

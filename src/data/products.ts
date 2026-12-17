@@ -1,3 +1,4 @@
+import { heritageProduct } from "./overseas-products";
 import type { SiteLocale } from "@/lib/locale-paths";
 import { henanProducts } from "@/data/henan-products";
 import { northeastProducts } from "@/data/northeast-products";
@@ -68,6 +69,7 @@ export type Product = {
 };
 
 export const products: Product[] = [
+  heritageProduct,
   ...northeastProducts,
   ...shaanxiProducts,
   ...henanProducts,

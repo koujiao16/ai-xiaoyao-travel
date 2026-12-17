@@ -1,3 +1,4 @@
+import { proposalHref } from "@/lib/public-links";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -33,7 +34,7 @@ export function ZhProductDetailPage({ product }: { product: ZhProductDetail }) {
           ))}
 
           <div className="mt-10">
-            <ButtonLink href="/zh/contact" variant="secondaryDark">
+            <ButtonLink href={proposalHref("zh")} variant="secondaryDark">
               {product.cta}
             </ButtonLink>
           </div>

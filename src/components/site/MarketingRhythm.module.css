@@ -1,0 +1,54 @@
+.module, .stack {
+  --module-space: 28px;
+  --module-body-space: 24px;
+  --module-gutter: 20px;
+  --module-container: 1280px;
+  --module-divider: #ccdcd9;
+}
+
+@media (min-width: 640px) {
+  .module, .stack {
+    --module-space: 36px;
+    --module-body-space: 28px;
+    --module-gutter: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .module, .stack {
+    --module-space: 48px;
+    --module-body-space: 32px;
+  }
+}
+
+:is(section, div, footer).module {
+  position: relative;
+  padding-block: var(--module-space);
+}
+
+.stack > .module:not(.distinct) + .module:not(.distinct)::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: max(var(--module-gutter), calc((100% - var(--module-container)) / 2 + var(--module-gutter)));
+  border-block-start: 1px solid var(--module-divider);
+  pointer-events: none;
+  content: "";
+}
+
+.home > .module {
+  --module-container: 1152px;
+}
+
+.inset > .module {
+  --module-gutter: 0px;
+}
+
+.module .body {
+  margin-block-start: var(--module-body-space);
+}
+
+.separator {
+  margin-block: var(--module-space);
+  border: 0;
+  border-block-start: 1px solid var(--module-divider);
+}

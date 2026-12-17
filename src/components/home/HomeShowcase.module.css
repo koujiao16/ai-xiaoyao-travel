@@ -1,0 +1,178 @@
+.sectionHeading {
+  max-width: 48rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sectionHeading h2 {
+  color: #222d31;
+  font-size: clamp(2.25rem, 4.25vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  margin-bottom: .8rem;
+  color: var(--brand-action-green);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+
+.sectionDescription {
+  margin-top: .8rem;
+  color: #526166;
+  font-size: clamp(.9375rem, 1.6vw, 1.125rem);
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+.sectionHeading::after {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin: 1.2rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-action-blue), var(--brand-action-green));
+  content: "";
+}
+
+.card {
+  --card-arrow: linear-gradient(100deg, var(--brand-action-blue), var(--brand-action-green));
+  transition: transform 400ms ease, box-shadow 400ms ease, border-color 260ms ease;
+}
+
+.destination {
+  --card-accent: #e8c77d;
+  --card-title: white;
+  --card-action: white;
+  --card-divider: rgb(255 255 255 / 25%);
+}
+
+.journey {
+  --card-accent: var(--brand-action-green);
+  --card-title: #202d32;
+  --card-action: #24474b;
+  --card-divider: #d2e1e2;
+  border: 1px solid #b6cdcf;
+  background: white;
+  box-shadow: 0 8px 28px rgb(24 60 67 / 8%);
+}
+
+.title, .action {
+  transition: color 260ms ease, border-color 260ms ease;
+}
+
+.title { color: var(--card-title); }
+.action { color: var(--card-action); border-color: var(--card-divider); }
+
+.photo { transition: transform 450ms ease; }
+
+.arrow {
+  position: relative;
+  isolation: isolate;
+  background: var(--card-arrow);
+  color: white;
+  transition: color 260ms ease, transform 400ms ease;
+}
+
+.arrow::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--card-accent);
+  opacity: 0;
+  transition: opacity 260ms ease;
+  content: "";
+}
+
+.card:focus-visible {
+  --card-title: var(--card-accent);
+  --card-action: var(--card-accent);
+}
+
+.card:focus-visible .arrow::before { opacity: 1; }
+.destination:focus-visible .arrow { color: #262626; }
+
+@media (hover: hover) {
+  .card:hover {
+    --card-title: var(--card-accent);
+    --card-action: var(--card-accent);
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgb(24 60 67 / 16%);
+  }
+
+  .destination:hover, .destination:focus-visible {
+    --card-divider: rgb(232 199 125 / 66%);
+  }
+
+  .journey:hover {
+    transform: translateY(-5px);
+    border-color: #92b9b8;
+    box-shadow: 0 15px 32px rgb(24 60 67 / 15%);
+  }
+
+  .card:hover .photo { transform: scale(1.04); }
+  .card:hover .arrow { transform: translateX(3px); }
+  .card:hover .arrow::before { opacity: 1; }
+  .destination:hover .arrow { color: #262626; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card .photo, .card .arrow, .card .arrow::before, .title, .action { transition: none; }
+  .card:hover, .card:hover .photo, .card:hover .arrow { transform: none; }
+}
+
+.journeyHeading .eyebrow { margin-bottom: .55rem; }
+.journeyHeading .sectionDescription { margin-top: .6rem; }
+.journeyHeading .sectionHeading::after { margin-top: .75rem; }
+
+.journeyGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
+  padding-block: 8px 12px;
+}
+
+.journeyTile {
+  width: min(288px, 100%);
+  flex: none;
+}
+
+@media (max-width: 639px) {
+  .journeyGridMultiple {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin-top: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .journeyGridMultiple .journeyTile { scroll-snap-align: start; }
+}
+
+.journey:focus-within {
+  --card-title: var(--card-accent);
+  --card-action: var(--card-accent);
+}
+
+.journeyGridWide > article {
+  flex: 0 0 min(370px, 100%);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .journeyGridWide > article { flex-basis: min(370px, calc((100% - 16px) / 2)); }
+}
+
+@media (min-width: 1024px) {
+  .journeyGridWide > article { flex-basis: min(370px, calc((100% - 32px) / 3)); }
+}
+
+@media (max-width: 639px) {
+  .journeyGridMultiple > article { scroll-snap-align: start; }
+}

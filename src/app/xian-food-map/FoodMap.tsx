@@ -7,12 +7,12 @@ type Position = {lng:number;lat:number};
 type Marker = {setzIndex:(z:number)=>void;setContent:(content:HTMLElement)=>void;getPosition:()=>Position};
 type MapInstance = {add:(marker:Marker)=>void;remove:(markers:Marker[])=>void;setFitView:(markers?:Marker[],immediately?:boolean,padding?:number[],maxZoom?:number)=>void;setZoomAndCenter:(zoom:number,position:Position,immediately?:boolean)=>void;destroy:()=>void;addControl:(control:object)=>void;zoomIn:()=>void;zoomOut:()=>void};
 type AMapSDK = {Map:new(el:HTMLElement,options:object)=>MapInstance;Marker:new(options:object)=>Marker;Scale:new()=>object};
-declare global {interface Window {AMap?:AMapSDK;_AMapSecurityConfig?:{securityJsCode:string}}}
+declare global {interface Window {AMap?:AMapSDK;_AMapSecurityConfig?:{serviceHost:string}}}
 let sdkPromise:Promise<AMapSDK>|undefined;
 function loadMap(key:string) {
  if(window.AMap)return Promise.resolve(window.AMap);
  if(!sdkPromise) sdkPromise=new Promise<AMapSDK>((resolve,reject)=>{
-  window._AMapSecurityConfig={securityJsCode:process.env.NEXT_PUBLIC_AMAP_SECURITY_CODE || ''};
+  window._AMapSecurityConfig={serviceHost:new URL('/_AMapService',window.location.origin).href};
   const script=document.createElement('script');
   script.src=`https://webapi.amap.com/maps?v=2.0&key=${encodeURIComponent(key)}&plugin=AMap.Scale`;
   const timer=setTimeout(()=>reject(new Error('Map timed out')),15000);

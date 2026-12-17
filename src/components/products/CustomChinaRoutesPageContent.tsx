@@ -1,16 +1,17 @@
+import { proposalHref } from "@/lib/public-links";
+import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Title } from "@/components/ui/Title";
 import { FeatureCard } from "@/components/ui/FeatureCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { CTABox } from "@/components/ui/CTABox";
-import { Media } from "@/components/ui/Media";
 import { IconMail, IconMessage } from "@/components/ui/Icons";
 import {
   CONTACT_EMAIL_MAILTO,
   CONTACT_WHATSAPP_URL,
 } from "@/lib/contact";
-import { localePath, type SiteLocale } from "@/lib/locale-paths";
+import type { SiteLocale } from "@/lib/locale-paths";
 import {
   getCustomChinaRoutesContent,
   type CustomChinaRouteMediaPlaceholder,
@@ -20,11 +21,11 @@ function MediaPlaceholderCard({ item }: { item: CustomChinaRouteMediaPlaceholder
   // Future image: item.imagePath
   // e.g. /images/routes/beijing-xian-shanghai.jpg, beijing-xian-luoyang.jpg, etc.
   return (
-    <div className="overflow-hidden rounded-xl2 border border-white/10 bg-white/[0.04] shadow-card">
-      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-navy-900/80 via-navy-950 to-navy-900">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,168,106,0.1),transparent_68%)]" />
+    <div className="overflow-hidden rounded-xl2 border border-[var(--marketing-border)] bg-[var(--marketing-surface)] shadow-[var(--marketing-shadow)]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#edf1e9]">
+        <div className="absolute inset-0 bg-transparent" />
         <div className="absolute inset-0 flex items-center justify-center px-4">
-          <span className="text-center text-[10px] leading-snug tracking-[0.12em] text-ivory-100/40">
+          <span className="text-center text-[10px] leading-snug tracking-[0.12em] text-[color:var(--marketing-text)]">
             {item.label}
           </span>
         </div>
@@ -48,7 +49,7 @@ function ProductFinalCta({
   whatsappLabel: string;
   emailLabel: string;
 }) {
-  const contactHref = localePath("/contact", locale);
+  const contactHref = proposalHref(locale);
 
   return (
     <Section tone="navy" className="!pb-16 sm:!pb-20">
@@ -84,31 +85,7 @@ export function CustomChinaRoutesPageContent({ locale }: { locale: SiteLocale })
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0">
-          <Media
-            src="/images/hero-xian-wall.svg"
-            alt={content.heroTitle}
-            priority
-            className="h-full w-full object-cover opacity-[0.5]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-950/75 to-navy-950" />
-        </div>
-        <Container className="relative py-14 sm:py-18">
-          <div className="max-w-3xl py-4 sm:py-8">
-            <p className="text-xs font-medium tracking-[0.22em] uppercase text-gold-300/90">
-              {content.heroEyebrow}
-            </p>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl tracking-tightish text-ivory-50 sm:text-5xl">
-              {content.heroTitle}
-            </h1>
-            <p className="mt-4 text-lg text-ivory-100/82">{content.heroSubtitle}</p>
-            <p className="mt-4 text-base leading-relaxed text-ivory-100/70 sm:text-[0.9375rem]">
-              {content.heroDescription}
-            </p>
-          </div>
-        </Container>
-      </section>
+      <PageHero eyebrow={content.heroEyebrow} title={content.heroTitle} subtitle={content.heroSubtitle} description={content.heroDescription} imageSrc="/images/hero-xian-wall.svg" />
 
       <Section tone="ivory">
         <Container>

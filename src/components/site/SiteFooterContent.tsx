@@ -1,3 +1,4 @@
+import { destinationsHref, proposalHref } from "@/lib/public-links";
 import Link from "next/link";
 import {
   CONTACT_EMAIL,
@@ -11,11 +12,11 @@ import { zhFooter } from "@/lib/zh/nav";
 
 const footerEnLinks = [
   { href: "/", label: "Home" },
-  { href: "/destinations", label: "Destinations" },
+  { href: destinationsHref("en"), label: "Destinations" },
   { href: "/products", label: "Products" },
   { href: "/cases", label: "Cases" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: proposalHref("en"), label: "Request a Proposal" },
 ] as const;
 
 export function SiteFooterContent({

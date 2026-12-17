@@ -1,22 +1,20 @@
+import { proposalHref } from "@/lib/public-links";
+import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Title } from "@/components/ui/Title";
 import { ButtonLink } from "@/components/ui/Button";
 import { CTABox } from "@/components/ui/CTABox";
-import { Media } from "@/components/ui/Media";
 import { IconMail, IconMessage } from "@/components/ui/Icons";
 import {
   CONTACT_EMAIL_MAILTO,
   CONTACT_WHATSAPP_URL,
 } from "@/lib/contact";
-import { cn } from "@/lib/cn";
-import { localePath, type SiteLocale } from "@/lib/locale-paths";
+import type { SiteLocale } from "@/lib/locale-paths";
 import { getDestinationProductsContent } from "@/lib/destination-products-content";
 import { ProductCard } from "@/components/products/ProductCard";
 import { getProductsByDestination } from "@/data/products";
 
-const quickJumpLinkClass =
-  "inline-flex items-center justify-center rounded-full border border-navy-900/12 bg-white px-3.5 py-2 text-sm font-medium text-navy-900/80 transition-colors hover:border-gold-400/40 hover:text-navy-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/50";
 
 function ProductFinalCta({
   locale,
@@ -33,7 +31,7 @@ function ProductFinalCta({
   whatsappLabel: string;
   emailLabel: string;
 }) {
-  const contactHref = localePath("/contact", locale);
+  const contactHref = proposalHref(locale);
 
   return (
     <Section tone="navy" className="!pb-16 sm:!pb-20">
@@ -70,72 +68,21 @@ export function DestinationProductsPageContent({ locale }: { locale: SiteLocale 
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0">
-          <Media
-            src="/images/hero-xian-wall.svg"
-            alt={content.heroTitle}
-            priority
-            className="h-full w-full object-cover opacity-[0.5]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-950/75 to-navy-950" />
-        </div>
-        <Container className="relative py-14 sm:py-18">
-          <div className="max-w-3xl py-4 sm:py-8">
-            <p className="text-xs font-medium tracking-[0.22em] uppercase text-gold-300/90">
-              {content.heroEyebrow}
-            </p>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl tracking-tightish text-ivory-50 sm:text-5xl">
-              {content.heroTitle}
-            </h1>
-            {content.heroSubtitle ? (
-              <p className="mt-4 text-lg text-ivory-100/82">{content.heroSubtitle}</p>
-            ) : null}
-            <p
-              className={cn(
-                "text-base leading-relaxed text-ivory-100/70 sm:text-[0.9375rem]",
-                "mt-4"
-              )}
-            >
-              {content.heroDescription}
-            </p>
-            {content.quickJump.length > 0 ? (
-              <nav
-                aria-label={locale === "zh" ? "页面导航" : "Page sections"}
-                className="mt-8 flex flex-wrap gap-2"
-              >
-                {content.quickJump.map((item) => (
-                  <a key={item.id} href={`#${item.id}`} className={quickJumpLinkClass}>
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-            ) : null}
-          </div>
-        </Container>
-      </section>
+      <PageHero eyebrow={content.heroEyebrow} title={content.heroTitle} subtitle={content.heroSubtitle} description={content.heroDescription} imageSrc="/images/hero-xian-wall.svg" />
 
-      <Section tone="ivory" id="northeast">
+      {northeastProducts.length > 0 && <Section tone="ivory" id="northeast">
         <Container>
           <Title
             title={content.listingTitle}
             description={content.listingDescription}
           />
-          {northeastProducts.length > 0 ? (
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {northeastProducts.map((product) => (
                 <ProductCard key={product.id} product={product} locale={locale} />
               ))}
             </div>
-          ) : (
-            <p className="mt-10 text-sm leading-relaxed text-navy-900/55">
-              {locale === "zh"
-                ? "产品即将上线，敬请期待。"
-                : "Products coming soon."}
-            </p>
-          )}
         </Container>
-      </Section>
+      </Section>}
 
       <ProductFinalCta
         locale={locale}

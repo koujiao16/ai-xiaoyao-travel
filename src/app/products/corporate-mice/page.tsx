@@ -1,9 +1,8 @@
+import { pageMetadata } from "@/lib/marketing-seo";
 import { CorporateMicePageContent } from "@/components/products/CorporateMicePageContent";
-import { getCorporateMiceContent } from "@/lib/corporate-mice-content";
 
-export const metadata = {
-  title: getCorporateMiceContent("en").metadataTitle,
-};
+
+export const metadata = pageMetadata("/products/corporate-mice", "en");
 
 export default function CorporateMicePage() {
   return <CorporateMicePageContent locale="en" />;

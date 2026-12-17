@@ -1,20 +1,24 @@
 import { cn } from "@/lib/cn";
 
 export function Title({
+  icon,
   eyebrow,
   title,
   description,
   invert,
   className,
+  as: Heading = "h2",
 }: {
+  icon?: React.ReactNode;
   eyebrow?: string;
   title: string;
   description?: string;
   invert?: boolean;
   className?: string;
+  as?: "h1" | "h2";
 }) {
   return (
-    <div className={cn("max-w-2xl", className)}>
+    <div className={cn("public-title-block max-w-2xl", className)}>
       {eyebrow ? (
         <p
           className={cn(
@@ -25,14 +29,14 @@ export function Title({
           {eyebrow}
         </p>
       ) : null}
-      <h2
+      <Heading
         className={cn(
-          "mt-3 font-[family-name:var(--font-display)] text-3xl tracking-tightish sm:text-4xl",
+          "mt-3 flex items-center gap-3 font-[family-name:var(--font-display)] text-3xl tracking-tightish sm:text-4xl",
           invert ? "text-white" : "text-[#0f172a]"
         )}
       >
-        {title}
-      </h2>
+        {icon}{title}
+      </Heading>
       {description ? (
         <p
           className={cn(

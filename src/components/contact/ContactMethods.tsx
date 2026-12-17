@@ -30,11 +30,11 @@ function ContactLinkCard({
   return (
     <div
       id={id}
-      className="scroll-mt-24 flex flex-col rounded-xl2 border border-navy-900/10 bg-white p-5 shadow-soft"
+      className="scroll-mt-24 flex flex-col rounded-xl2 border border-[var(--marketing-border)] bg-white p-5 shadow-[var(--marketing-shadow)]"
     >
-      <div className="text-sm font-semibold text-navy-950">{title}</div>
-      <p className="mt-1 text-sm text-navy-900/70">{description}</p>
-      <p className="mt-3 text-sm font-medium text-navy-950">{detail}</p>
+      <div className="text-sm font-semibold text-[color:var(--marketing-muted)]">{title}</div>
+      <p className="mt-1 text-sm text-[color:var(--marketing-muted)]">{description}</p>
+      <p className="mt-3 text-sm font-medium text-[color:var(--marketing-muted)]">{detail}</p>
       <ButtonLink
         href={href}
         variant="secondaryDark"

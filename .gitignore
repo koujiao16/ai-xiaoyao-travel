@@ -1,13 +1,17 @@
 node_modules
 .next
 .env
-.env.local
-.env*.local
-.env.*.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
 .vercel
 .DS_Store
 *.tsbuildinfo
 tmp/
+
+# Originals and local review backups are outside the release.
+/素材包/
+/.local-backups/
+
+# Private source material and production audit output.
+/*.docx
+/docs/security/preflight/
